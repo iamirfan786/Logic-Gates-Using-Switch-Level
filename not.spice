@@ -1,0 +1,17 @@
+Vdd vdd 0 DC 1.8
+Vin in 0 PULSE(0 1.8 0 1n 1n 20n 40n)
+
+.model nmos nmos level=1
+.model pmos pmos level=1
+
+Mp1 out in vdd vdd pmos W=2u L=0.18u
+Mn1 out in 0 0 nmos W=1u L=0.18u
+
+.tran 1n 100n
+
+.control
+run
+plot v(in) v(out)
+.endc
+
+.end
